@@ -2395,6 +2395,16 @@
     drawButton(W / 2 - 190, cy + 388, 178, 36, 'LVL 1: TUTORIAL', false, '#5eead4', 'start-1');
     drawButton(W / 2 + 12, cy + 388, 178, 36, 'LVL 2: FINALE', false, '#fbbf24', 'start-2');
 
+    if (state.bestScores.total > 0 || state.bestScores.level1 > 0 || state.bestScores.level2 > 0) {
+      ctx.font = '700 11px "Segoe UI", system-ui, sans-serif';
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(
+        `BEST  L1: ${state.bestScores.level1}  ·  L2: ${state.bestScores.level2}  ·  TOTAL: ${state.bestScores.total}`,
+        W / 2,
+        cy + 438
+      );
+    }
+
     ctx.restore();
   }
 
