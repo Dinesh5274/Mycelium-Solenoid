@@ -27,6 +27,17 @@ Pulse magnetic plungers inside hyphae-network solenoid arrays to actuate pin-loc
 | Pause / Resume | `P` or `Esc` | — |
 | Mute / Unmute Audio | `M` | Click `♪` HUD button |
 
+## Scoring, Flow State & Ranks
+- **Perfect hit:** `200 × combo multiplier` (max `×5`) — launches a full supply orb to the active chute.
+- **Early / Late hit:** `120 × combo multiplier` — still actuates the pin-lock and feeds throughput.
+- **Sequence Lock bonus:** Completing the final pin-lock in a rhythmic sequence grants `+150 × multiplier`.
+- **Flow State (`4+` combo):** Plays a harmonic shimmer, illuminates the chamber border, and slows chute drain by `15%`.
+- **Ranks (overall across both stages):**
+  - `S`: Accuracy `≥ 92%` and `0` spore dead-end hits
+  - `A`: Accuracy `≥ 80%`
+  - `B`: Accuracy `≥ 64%`
+  - `C`: Stage completion
+
 ## Run Locally
 Open `index.html` directly in any modern browser, or serve the folder locally:
 
