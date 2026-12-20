@@ -1349,6 +1349,19 @@
     // 1. Cached subterranean fungal cavern background
     if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0);
 
+    // Subtle BPM-synced manifold border pulse (intensifies during Flow State)
+    if (state.screen === 'playing') {
+      const bPulse = Math.max(0, 1 - state.beatPhase * 2.4);
+      ctx.save();
+      roundRect(ctx, 178, 108, 924, 514, 22);
+      ctx.lineWidth = state.flowActive ? 3.5 : 2;
+      ctx.strokeStyle = state.flowActive
+        ? `rgba(45, 212, 191, ${0.28 + bPulse * 0.45})`
+        : `rgba(245, 176, 65, ${0.10 + bPulse * 0.22})`;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Ambient bioluminescent dust motes
     for (const m of state.ambientMotes) {
       ctx.fillStyle = m.hue === 'teal'
