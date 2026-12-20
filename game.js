@@ -83,8 +83,36 @@
     }
   };
 
+  // Expose persistent best scores safely via localStorage
+  const STORAGE_KEY = 'g1516_mycelium_solenoid_best_v1';
+  function loadBestScores() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          level1: Number(parsed.level1) || 0,
+          level2: Number(parsed.level2) || 0,
+          total: Number(parsed.total) || 0
+        };
+      }
+    } catch (_) {
+      // Ignore storage errors in private/restricted browsers
+    }
+    return { level1: 0, level2: 0, total: 0 };
+  }
+
+  function saveBestScores(best) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+    } catch (_) {
+      // Ignore storage errors in private/restricted browsers
+    }
+  }
+
   // Custom game state variables (centralized for clarity and instant restart)
   const state = {
+    bestScores: loadBestScores(),
     screen: 'title', // 'title' | 'playing' | 'paused' | 'levelClear' | 'victory' | 'gameOver'
     levelId: 1,
     phase: 1, // Level 1: 1 = controlled tutorial, 2 = spores cycling; Level 2: always 2
@@ -792,6 +820,21 @@
     state.cumulative.misses += state.missCount;
     state.cumulative.sporeHits += state.sporeHits;
     state.cumulative.maxCombo = Math.max(state.cumulative.maxCombo, state.maxCombo);
+
+    // Update persistent best scores
+    let bestChanged = false;
+    if (state.levelId === 1 && state.score > state.bestScores.level1) {
+      state.bestScores.level1 = state.score;
+      bestChanged = true;
+    } else if (state.levelId === 2 && state.score > state.bestScores.level2) {
+      state.bestScores.level2 = state.score;
+      bestChanged = true;
+    }
+    if (state.cumulative.score > state.bestScores.total) {
+      state.bestScores.total = state.cumulative.score;
+      bestChanged = true;
+    }
+    if (bestChanged) saveBestScores(state.bestScores);
 
     spawnParticles(W * 0.5, H * 0.42, '#2dd4bf', 38, 120, 340, 3, 7, 0.5, 1.1);
     spawnParticles(W * 0.5, H * 0.42, '#f5b041', 34, 100, 320, 3, 6.5, 0.5, 1.0);
