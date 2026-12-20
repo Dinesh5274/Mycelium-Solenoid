@@ -1872,6 +1872,11 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = inPerfect ? '#5eead4' : '#fde68a';
       ctx.fillText(inPerfect ? 'PULSE!' : 'HIT', p.x, p.y - 26);
+    } else if (state.levelId === 1 && state.pinsCleared < 2) {
+      ctx.font = '700 10px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(110, 231, 183, 0.85)';
+      ctx.fillText(`LANE ${p.lane + 1}`, p.x, p.y - 26);
     }
 
     ctx.restore();
