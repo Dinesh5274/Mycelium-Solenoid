@@ -202,6 +202,24 @@
       });
     }
 
+    playFlowActivate() {
+      if (!this._ready()) return;
+      const t = this.ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const start = t + i * 0.055;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.11, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
+        osc.connect(gain);
+        gain.connect(this.master);
+        osc.start(start);
+        osc.stop(start + 0.52);
+      });
+    }
+
     playValveFlip(side) {
       if (!this._ready()) return;
       const t = this.ctx.currentTime;
