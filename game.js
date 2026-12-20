@@ -2213,8 +2213,11 @@
     ctx.fill();
 
     // Safe center bracket
-    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-    ctx.lineWidth = 1.5;
+    const chuteDanger = state.chuteA < 26 || state.chuteB < 26 || (LEVELS[state.levelId].overpressureDamage && (state.chuteA > 94 || state.chuteB > 94));
+    ctx.strokeStyle = chuteDanger
+      ? `rgba(251, 113, 133, ${0.55 + 0.45 * Math.sin(state.elapsed * 12)})`
+      : 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = chuteDanger ? 2.5 : 1.5;
     ctx.strokeRect(balX + balW * 0.3, 42, balW * 0.4, 17);
 
     // Needle showing (B - A) imbalance (-100..+100 mapped across bar)
