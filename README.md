@@ -48,7 +48,13 @@ python -m http.server 8765
 Then visit `http://localhost:8765/`.
 
 ## Files
-- `index.html` — Single-screen canvas shell
-- `style.css` — Responsive framing & subterranean brass/teal theme
-- `audio.js` — Procedural Web Audio API synthesizer
-- `game.js` — Complete 2D Canvas engine, sprites, collisions, HUD, Level 1 & Level 2 logic
+- `index.html` — Single-screen canvas shell with SVG favicon and metadata
+- `style.css` — Responsive framing, focus ring, & subterranean brass/teal theme
+- `audio.js` — Procedural Web Audio API synthesizer (BPM pulse, solenoid SFX, Flow State chime)
+- `game.js` — Complete 2D Canvas engine, sprites, collisions, HUD, localStorage best scores, Level 1 & Level 2 logic
+
+## Implementation Highlights
+- **Single-screen 2D Canvas** (`1280 × 720` logical resolution, scaled cleanly to any viewport).
+- **Custom state variables** tracked in a unified `state` object (carriage alignment, diverter valve angle/direction, chute levels, BPM clock, Flow State, cumulative stats, and `localStorage` best scores).
+- **Sprite collisions:** Plunger-head sweep rect vs. cycling/moving dormant spore circles, plunger vs. rhythmic pin-locks, and traveling supply orbs vs. Chute A / Chute B intake mouths.
+- **Quality-of-life:** Auto-pauses when switching browser tabs, displays `EARLY`/`LATE`/`PERFECT` rhythm feedback, dynamic hover cursor, and instant restart (`R`).
