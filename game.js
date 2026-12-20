@@ -2674,7 +2674,14 @@
     state.pointerX = pt.x;
     state.pointerY = pt.y;
 
-    if (state.screen !== 'playing') return;
+    if (state.screen !== 'playing') {
+      const overBtn = state.overlayButtons.some((btn) => pointInRect(pt.x, pt.y, btn));
+      const overHud = pointInRect(pt.x, pt.y, HUD_MUTE_BTN) || (state.screen !== 'title' && pointInRect(pt.x, pt.y, HUD_RESTART_BTN));
+      canvas.style.cursor = overBtn || overHud ? 'pointer' : 'default';
+      return;
+    }
+
+    canvas.style.cursor = 'pointer';
 
     // Hovering inside solenoid chamber aligns carriage to nearest lane
     if (pt.y >= 112 && pt.y <= 530 && pt.x >= 220 && pt.x <= 1060) {
