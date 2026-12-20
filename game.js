@@ -2733,6 +2733,12 @@
 
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.screen === 'playing') {
+      state.screen = 'paused';
+    }
+  });
+
   // Main animation loop with clamped delta time
   let lastTs = performance.now();
   function frame(ts) {
