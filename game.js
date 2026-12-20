@@ -2439,10 +2439,10 @@
       ctx.textAlign = 'left';
       ctx.font = '700 10px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(s.label, sx + 14, sy + 18);
+      ctx.fillText(s.label, sx + 14, sy + 18, 180);
       ctx.font = '800 18px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = s.color || '#f8fafc';
-      ctx.fillText(s.value, sx + 14, sy + 39);
+      ctx.fillText(s.value, sx + 14, sy + 39, 180);
     });
   }
 
