@@ -1240,9 +1240,15 @@
       bestPin.resolveTimer = 0.34;
       lane.lockRecoil = 1.0;
 
+      const wasFlow = state.flowActive;
       state.combo++;
       if (state.combo > state.maxCombo) state.maxCombo = state.combo;
       state.flowActive = state.combo >= 4;
+      if (!wasFlow && state.flowActive) {
+        sound.playFlowActivate();
+        addFloatingText(bestPin.x, bestPin.y - 72, 'FLOW STATE!', '#5eead4', 1.08);
+        setCallout('FLOW STATE ACTIVE — CHUTE DRAIN -15%', '#5eead4', 2.0);
+      }
       if (isPerfect) state.perfectCount++;
       else state.goodCount++;
 
