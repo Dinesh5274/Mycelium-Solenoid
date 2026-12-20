@@ -1275,10 +1275,13 @@
         0.2,
         0.48
       );
+      const timingLabel = isPerfect
+        ? `PERFECT +${pts}`
+        : (bestPin.eta > 0 ? `EARLY +${pts}` : `LATE +${pts}`);
       addFloatingText(
         bestPin.x,
         bestPin.y - 26,
-        (isPerfect ? 'PERFECT +' : 'GOOD +') + pts,
+        timingLabel,
         isPerfect ? '#5eead4' : '#fbbf24',
         isPerfect ? 1.12 : 0.96
       );
