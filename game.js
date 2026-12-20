@@ -2470,7 +2470,7 @@
 
     const acc = calcAccuracy(state.perfectCount, state.goodCount, state.missCount);
     drawStatGrid(cx, cy + 140, [
-      { label: 'STAGE SCORE', value: String(state.score), color: '#fbbf24' },
+      { label: 'STAGE SCORE', value: `${state.score} (BEST ${state.bestScores.level1})`, color: '#fbbf24' },
       { label: 'ACCURACY', value: `${acc}%`, color: '#5eead4' },
       { label: 'PERFECTS', value: String(state.perfectCount), color: '#6ee7b7' },
       { label: 'MAX COMBO', value: `×${state.maxCombo}`, color: '#fde68a' }
@@ -2511,7 +2511,7 @@
     ctx.fillText(`RANK ${rank}`, W / 2, cy + 130);
 
     drawStatGrid(cx + 10, cy + 162, [
-      { label: 'TOTAL SCORE', value: String(state.cumulative.score), color: '#fbbf24' },
+      { label: 'TOTAL SCORE', value: `${state.cumulative.score} (BEST ${state.bestScores.total})`, color: '#fbbf24' },
       { label: 'OVERALL ACCURACY', value: `${acc}%`, color: '#5eead4' },
       { label: 'MAX COMBO', value: `×${state.cumulative.maxCombo}`, color: '#fde68a' },
       { label: 'SPORE HITS', value: String(state.cumulative.sporeHits), color: state.cumulative.sporeHits === 0 ? '#6ee7b7' : '#e879f9' }
