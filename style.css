@@ -47,4 +47,22 @@ body {
   background: #0b1211;
   cursor: pointer;
   touch-action: manipulation;
+  outline: none;
+}
+
+#gameCanvas:focus-visible {
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(45, 212, 191, 0.65),
+    0 0 60px var(--glow-teal);
+}
+
+@media (max-width: 720px) {
+  #stage-shell {
+    padding: 4px;
+  }
+
+  #gameCanvas {
+    border-radius: 8px;
+  }
 }
